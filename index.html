@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESL Speaking Exercises</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            purple: { light: '#f3e8ff', DEFAULT: '#9333ea', dark: '#6b21a8' },
+                            blue: { light: '#e0f2fe', DEFAULT: '#0ea5e9', dark: '#0369a1' },
+                            green: { light: '#dcfce7', DEFAULT: '#22c55e', dark: '#15803d' },
+                            orange: { light: '#ffedd5', DEFAULT: '#f97316', dark: '#c2410c' }
+                        }
+                    },
+                    animation: {
+                        'pop-in': 'popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'fade-in': 'fadeIn 0.2s ease-out forwards',
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.9) translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.5s ease; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .theme-purple { --theme-color: #9333ea; --theme-light: #f3e8ff; --theme-dark: #6b21a8; background-color: #faf5ff; }
+        .theme-blue { --theme-color: #0ea5e9; --theme-light: #e0f2fe; --theme-dark: #0369a1; background-color: #f0f9ff; }
+        .theme-green { --theme-color: #22c55e; --theme-light: #dcfce7; --theme-dark: #15803d; background-color: #f0fdf4; }
+        .theme-orange { --theme-color: #f97316; --theme-light: #ffedd5; --theme-dark: #c2410c; background-color: #fff7ed; }
+
+        .text-theme { color: var(--theme-color); }
+        .bg-theme { background-color: var(--theme-color); }
+        .bg-theme-light { background-color: var(--theme-light); }
+        .border-theme { border-color: var(--theme-color); }
+        .ring-theme { --tw-ring-color: var(--theme-color); }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 theme-purple flex flex-col md:flex-row font-sans antialiased overflow-hidden">
+
+    <nav class="md:w-72 glass-panel flex flex-col justify-between p-6 z-20 border-r border-slate-200 shrink-0 h-auto md:h-screen shadow-xl">
+        <div>
+            <div class="flex items-center gap-3 mb-10">
+                <div class="w-12 h-12 rounded-xl bg-theme text-white flex items-center justify-center text-2xl shadow-lg transition-colors duration-300" id="logo-icon">
+                    <i class="fa-solid fa-earth-americas"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-display font-bold text-slate-900 leading-tight">ESL Class</h1>
+                    <p class="text-sm text-slate-500 font-medium">Speaking Activities</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 p-1.5 rounded-xl flex items-center gap-1 mb-6 relative z-10 border border-slate-200 shadow-inner">
+                <button id="btn-lvl-standard" onclick="setLevel('standard')" class="flex-1 py-2.5 text-sm font-bold rounded-lg shadow bg-white text-slate-800 transition-all duration-300">Standard</button>
+                <button id="btn-lvl-hard" onclick="setLevel('hard')" class="flex-1 py-2.5 text-sm font-bold rounded-lg bg-transparent text-slate-500 hover:text-slate-700 transition-all duration-300">Hard</button>
+            </div>
+
+            <div class="space-y-3" id="nav-buttons"></div>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-screen overflow-y-auto relative scroll-smooth p-6 md:p-10 lg:p-12">
+        <header class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <h2 id="category-title" class="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-2 animate-fade-in">Category Title</h2>
+                <p id="category-desc" class="text-lg text-slate-600 max-w-2xl animate-fade-in" style="animation-delay: 0.1s;"></p>
+            </div>
+            <button id="btn-random" class="shrink-0 bg-theme text-white px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center gap-2">
+                <i class="fa-solid fa-dice"></i> Pick Random
+            </button>
+        </header>
+
+        <div id="card-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pb-20"></div>
+    </main>
+
+    <div id="focus-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 bg-slate-900/80 backdrop-blur-sm transition-opacity opacity-0">
+        <div class="glass-panel w-full max-w-4xl rounded-3xl shadow-2xl relative overflow-hidden transform scale-95 transition-transform" id="modal-content">
+            <div class="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-white/50">
+                <div class="flex items-center gap-3">
+                    <span id="modal-icon" class="text-2xl text-theme"><i class="fa-solid fa-comment"></i></span>
+                    <span id="modal-category" class="font-bold text-slate-500 uppercase tracking-wider text-sm">Category</span>
+                </div>
+                <button id="close-modal" class="text-slate-400 hover:text-slate-700 text-2xl transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-10 md:p-16 min-h-[40vh] flex flex-col justify-center items-center text-center bg-white" id="modal-body"></div>
+            <div class="bg-slate-50 p-6 border-t border-slate-100 flex justify-between">
+                <button id="btn-prev" class="px-6 py-2 rounded-lg font-medium text-slate-600 hover:bg-slate-200 transition-colors flex items-center gap-2"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                <button id="btn-next" class="px-6 py-2 rounded-lg font-medium bg-theme text-white hover:opacity-90 transition-opacity flex items-center gap-2 shadow-md">Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const exerciseData = {
+            conversation: {
+                id: 'conversation', title: 'Conversation Cards', theme: 'purple', icon: 'fa-comments',
+                description: 'Discuss these questions in pairs or groups. Give reasons and examples to support your ideas.',
+                levels: {
+                    standard: [
+                        { type: 'text', content: "What's something you like that may surprise other people?" },
+                        { type: 'text', content: "Who do you spend most of your free time with, and what do you do together?" },
+                        { type: 'text', content: "What's your favourite part of the day (morning, afternoon, evening) and why?" },
+                        { type: 'text', content: "Which country would you like to visit, and what activities would you do there?" },
+                        { type: 'text', content: "What's the best meal you've ever had, and why?" },
+                        { type: 'text', content: "Do you prefer staying at home or going out? Why?" },
+                        { type: 'text', content: "What's something that always makes you laugh?" },
+                        { type: 'text', content: "What's your dream job?" },
+                        { type: 'text', content: "What's your favourite thing to do on your phone?" },
+                        { type: 'text', content: "Which celebrity do you want to meet and what would you ask them?" },
+                        { type: 'text', content: "What is something you use every day that you can't give up?" },
+                        { type: 'text', content: "What's your favourite time of year: winter, spring, summer or autumn?" },
+                        { type: 'text', content: "What's something you're really good at?" },
+                        { type: 'text', content: "If you could change one thing about school, what would it be?" },
+                        { type: 'text', content: "What's something you'd like to learn in the future, and why?" }
+                    ],
+                    hard: [
+                        { type: 'text', content: "How do your friendships change as you get older? What makes a good friend?" },
+                        { type: 'text', content: "Is it better to have a well-paid job you hate or a low-paid job you love? Explain your reasoning." },
+                        { type: 'text', content: "How has social media affected the way we value art and music? Does it make it better or worse?" },
+                        { type: 'text', content: "If you could design your ideal apartment or house, what specific rooms or features would it have and why?" },
+                        { type: 'text', content: "Do you think playing competitive sports helps or hurts our personal development?" },
+                        { type: 'text', content: "What is the most memorable travel experience you've ever had, and what did you learn about yourself there?" },
+                        { type: 'text', content: "How much of our personality is shaped by the music we listen to and the hobbies we pick?" },
+                        { type: 'text', content: "What do you think is the secret to a healthy, balanced lifestyle in a busy world?" },
+                        { type: 'text', content: "If you were asked to teach a skill or hobby to someone, what would you choose and how would you explain it?" },
+                        { type: 'text', content: "Why do you think certain foods or cuisines are more popular than others around the world?" },
+                        { type: 'text', content: "How do you manage stress? Does doing creative things like painting or cooking actually help?" },
+                        { type: 'text', content: "If you could live in any city in the world for one year, where would you choose and what would you do there?" },
+                        { type: 'text', content: "Is it more important to follow your passion in your career, or is it more practical to follow the money?" },
+                        { type: 'text', content: "Describe a meal that reminded you of a special memory or a specific person." },
+                        { type: 'text', content: "Do you think we are becoming more or less connected to our local communities in the age of the internet?" }
+                    ]
+                }
+            },
+            roleplay: {
+                id: 'roleplay', title: 'Role-Play Cards', theme: 'blue', icon: 'fa-masks-theater',
+                description: 'Act out these real-life situations. Practice using everyday language.',
+                levels: {
+                    standard: [
+                        { type: 'scenario', context: "You are at a restaurant. The waiter brings you the wrong food. You ordered a burger with cheese, but the waiter gave you fish and chips.", action: "What do you say?" },
+                        { type: 'scenario', context: "You are in a clothes shop. You see a really nice pair of jeans, but you can't find your size. The shop assistant is on the phone.", action: "Ask the assistant for help." },
+                        { type: 'scenario', context: "You are going out to meet a friend. You have plans to go to the cinema with your friend. You're going to be late because your dog stole your shoe, and now you can't find it.", action: "Call your friend and explain." },
+                        { type: 'scenario', context: "You are on holiday. The hotel is on top of a mountain with sea views. You would like to spend the day at the beach, but you don't know how to get there.", action: "Ask the receptionist for directions." },
+                        { type: 'scenario', context: "You are at the train station. You try to buy a ticket using the app, but it isn't working. You want the cheapest ticket, but the ticket machine only has one option.", action: "Go to the help desk and ask about the prices and train times." },
+                        { type: 'scenario', context: "You are at a phone shop. You bought a new phone, but the camera isn't working. When you try to open the camera app, the phone turns off.", action: "Tell the assistant and explain the problem." },
+                        { type: 'scenario', context: "You are at school. A new classmate sits next to you, and you see that they have a pencil case with the logo of your favourite football team.", action: "Make friends with your new classmate." },
+                        { type: 'scenario', context: "You are ordering a takeaway. You and your friends are watching the latest episode of your favourite TV series and decide to order a pizza. You want it to arrive in less than an hour.", action: "Call and order the pizza for your friends." },
+                        { type: 'scenario', context: "You are in the city centre. You're walking to the gym when a tourist stops you. They ask you for directions to their hotel, which is on the other side of the city, next to the train station.", action: "Give the tourist directions to the hotel." },
+                        { type: 'scenario', context: "It's your best friend's birthday. You want to eat at the new Argentinian barbecue restaurant in the city centre. You need to book a table, but you don't know if six or eight people are coming.", action: "Call the restaurant and book a table." },
+                        { type: 'scenario', context: "You are at a summer camp. The teacher is asking for ideas for a project that you are going to present at the end of the camp. You want to make a poster with all the fun activities you will do at the camp.", action: "Share your idea with the teacher." },
+                        { type: 'scenario', context: "You want to join the basketball team. Your friends play on the school basketball team, and now you want to join. You like the sport, but you've never played before.", action: "Talk to your P.E. teacher about joining the team." },
+                        { type: 'scenario', context: "You are in a cafe. You and your parents are having cake at your local cafe. You see a sign that says 'Part-Time Workers Wanted'. You want to work at the cafe to save money.", action: "Talk to your parents." },
+                        { type: 'scenario', context: "You are at a new school. You want to make friends with two students who are playing football in the playground. You saw them in your English class before the break.", action: "Make friends with them." },
+                        { type: 'scenario', context: "You are at the supermarket. Your sister has asked you to buy some tofu. You don't know what it is, but she told you that it's vegetarian. She said that if there isn't any tofu in the supermarket, you should buy a different vegetarian product.", action: "Ask the assistant for help." }
+                    ],
+                    hard: [
+                        { type: 'scenario', context: "You and your best friend planned an expensive trip together, but they just told you they can't afford it anymore and want to cancel.", action: "Talk to them about how you feel and find a middle ground." },
+                        { type: 'scenario', context: "You work in a team and one colleague keeps taking credit for all your hard work on your shared project.", action: "Have a professional, assertive conversation with them to set boundaries." },
+                        { type: 'scenario', context: "You are trying to convince your parents to let you take a month off work/study to pursue an art project or a long-distance hike.", action: "Present your plan, explain the benefits, and address their worries about your future." },
+                        { type: 'scenario', context: "You organized a surprise dinner party for your partner, but the restaurant accidentally gave your table away, and you have 20 guests coming in an hour.", action: "Solve the crisis quickly—either with the restaurant or by finding a new solution." },
+                        { type: 'scenario', context: "A friend is constantly borrowing your clothes or gear and returning them in bad condition.", action: "Address the issue kindly but clearly so you can keep the friendship without losing your stuff." },
+                        { type: 'scenario', context: "You are at an art gallery and accidentally knock over a sculpture. It isn't badly damaged, but it's noticeable.", action: "Speak to the gallery staff, take responsibility, and offer a way to make it right." },
+                        { type: 'scenario', context: "You've been training for a local marathon, but you're injured a week before the race. A friend wants to know why you're not going.", action: "Explain your disappointment and how you are planning to recover." },
+                        { type: 'scenario', context: "You booked a cooking class with a famous chef, but you arrived late due to traffic, and they won't let you join the group.", action: "Try to persuade the organizer to let you participate, even if you missed part of it." },
+                        { type: 'scenario', context: "You're trying to help a friend start their own small business/online shop, but their current idea is too expensive and risky.", action: "Give them honest, helpful feedback without hurting their feelings." },
+                        { type: 'scenario', context: "You are at a movie theater and the person behind you is constantly talking loudly on their phone during the film.", action: "Politely but firmly ask them to stop so you can enjoy the movie." },
+                        { type: 'scenario', context: "You are organizing a team-building trip for your department, but everyone wants to go to different places (beach vs. mountains).", action: "Negotiate a compromise that makes everyone reasonably happy." },
+                        { type: 'scenario', context: "A stranger thinks you're someone else and starts sharing very personal information with you in a coffee shop.", action: "Correct them gently and explain that they have the wrong person, but do it politely." },
+                        { type: 'scenario', context: "You are trying to return a 'hand-made' sweater your grandmother gave you for your birthday because it doesn't fit, but you don't want to hurt her feelings.", action: "Explain the situation carefully to your grandmother." },
+                        { type: 'scenario', context: "You are at a sports event and realize you are sitting in the wrong seat, and the people who actually own the seat are arriving.", action: "Handle the situation gracefully, apologize, and ask for help to find your real seat." },
+                        { type: 'scenario', context: "You are interviewing a local artist for your school or community magazine, but they are very shy and giving one-word answers.", action: "Use your best questions to get them to open up and share their story." }
+                    ]
+                }
+            },
+            game: {
+                id: 'game', title: "Don't Say the Words!", theme: 'green', icon: 'fa-face-shush',
+                description: 'Describe the top word to your group without using the three forbidden words below it.',
+                levels: {
+                    standard: [
+                        { type: 'taboo', word: 'teacher', forbidden: ['school', 'teach', 'class'] },
+                        { type: 'taboo', word: 'pizza', forbidden: ['cheese', 'food', 'Italian'] },
+                        { type: 'taboo', word: 'alarm', forbidden: ['sound', 'wake up', 'phone'] },
+                        { type: 'taboo', word: 'backpack', forbidden: ['bag', 'travel', 'back'] },
+                        { type: 'taboo', word: 'fashion', forbidden: ['clothes', 'style', 'model'] },
+                        { type: 'taboo', word: 'jungle', forbidden: ['green', 'animals', 'trees'] },
+                        { type: 'taboo', word: 'celebrity', forbidden: ['famous', 'person', 'influencer'] },
+                        { type: 'taboo', word: 'message', forbidden: ['text', 'social media', 'send'] },
+                        { type: 'taboo', word: 'pineapple', forbidden: ['fruit', 'yellow', 'pizza'] },
+                        { type: 'taboo', word: 'detective', forbidden: ['police', 'investigate', 'FBI'] },
+                        { type: 'taboo', word: 'goalkeeper', forbidden: ['football', 'ball', 'team'] },
+                        { type: 'taboo', word: 'ice skating', forbidden: ['ice', 'skates', 'cold'] },
+                        { type: 'taboo', word: 'boxing', forbidden: ['sport', 'fight', 'hit'] },
+                        { type: 'taboo', word: 'nightmare', forbidden: ['dream', 'bad', 'sleep'] },
+                        { type: 'taboo', word: 'snack', forbidden: ['food', 'meal', 'hungry'] }
+                    ],
+                    hard: [
+                        { type: 'taboo', word: 'Surfing', forbidden: ['water', 'wave', 'ocean'] },
+                        { type: 'taboo', word: 'Chef', forbidden: ['cook', 'kitchen', 'restaurant'] },
+                        { type: 'taboo', word: 'Backpacking', forbidden: ['travel', 'bag', 'hike'] },
+                        { type: 'taboo', word: 'Yoga', forbidden: ['exercise', 'stretch', 'mat'] },
+                        { type: 'taboo', word: 'Library', forbidden: ['books', 'read', 'quiet'] },
+                        { type: 'taboo', word: 'Coffee', forbidden: ['drink', 'hot', 'caffeine'] },
+                        { type: 'taboo', word: 'Photography', forbidden: ['picture', 'camera', 'photo'] },
+                        { type: 'taboo', word: 'Gardening', forbidden: ['plants', 'flowers', 'outside'] },
+                        { type: 'taboo', word: 'Skiing', forbidden: ['snow', 'cold', 'mountain'] },
+                        { type: 'taboo', word: 'Painting', forbidden: ['art', 'brush', 'color'] },
+                        { type: 'taboo', word: 'Gym', forbidden: ['exercise', 'weights', 'train'] },
+                        { type: 'taboo', word: 'Bakery', forbidden: ['bread', 'cake', 'shop'] },
+                        { type: 'taboo', word: 'Camping', forbidden: ['tent', 'outside', 'sleep'] },
+                        { type: 'taboo', word: 'Museum', forbidden: ['art', 'history', 'visit'] },
+                        { type: 'taboo', word: 'Cycling', forbidden: ['bike', 'ride', 'road'] }
+                    ]
+                }
+            },
+            challenges: {
+                id: 'challenges', title: 'Speaking Challenges', theme: 'orange', icon: 'fa-stopwatch',
+                description: 'Take turns completing these short speaking challenges spontaneously.',
+                levels: {
+                    standard: [
+                        { type: 'text', content: "Talk for 30 seconds about your favourite smartphone app." },
+                        { type: 'text', content: "Describe your dream house using at least five adjectives." },
+                        { type: 'text', content: "Tell a funny or embarrassing story (real or invented)." },
+                        { type: 'text', content: "Talk for one minute about your perfect weekend and who you would spend it with." },
+                        { type: 'text', content: "Describe how you make your favourite snack, but don't say the ingredients." },
+                        { type: 'text', content: "Talk about your least favourite school subject, but don't say its name." },
+                        { type: 'text', content: "Name three things you hate doing and explain why." },
+                        { type: 'text', content: "Describe your favourite holiday destination in 30 seconds." },
+                        { type: 'text', content: "Tell a story that starts with: 'Last weekend, I did something really silly...'" },
+                        { type: 'text', content: "Describe a time you felt really proud of yourself or someone you know." },
+                        { type: 'text', content: "Talk about your best friend for one minute, but instead of saying their name, say 'potato'." },
+                        { type: 'text', content: "Imagine that you didn't have to go to school. Talk about what you would do every day." },
+                        { type: 'text', content: "Think of an invention that would change the world. Describe it in 45 seconds." },
+                        { type: 'text', content: "Imagine that aliens have landed on Earth. In 30 seconds, describe what they look like." },
+                        { type: 'text', content: "Try to say the English alphabet backwards in one minute." }
+                    ],
+                    hard: [
+                        { type: 'text', content: "Give a 90-second 'Masterclass' on a hobby you have. Act like a professional expert." },
+                        { type: 'text', content: "Describe your favorite meal, but use only 5-star restaurant review language." },
+                        { type: 'text', content: "Talk for 60 seconds about the 'Perfect Sunday.' Be very descriptive with sounds, smells, and feelings." },
+                        { type: 'text', content: "You have one minute to convince the group that your least favorite household chore is actually a secret joy." },
+                        { type: 'text', content: "Explain how to play your favorite sport to someone who has never heard of it, in exactly 60 seconds." },
+                        { type: 'text', content: "Talk for 90 seconds about the biggest friendship mistake you've ever made (or invented) and what you learned." },
+                        { type: 'text', content: "Pitch a brand new piece of art (a song, a painting, a movie) to the group for 60 seconds." },
+                        { type: 'text', content: "Describe the best gift you ever gave a friend and why they loved it. Talk for one minute." },
+                        { type: 'text', content: "Explain why everyone should have a 'digital detox' (no phone) for one weekend. Talk for 90 seconds." },
+                        { type: 'text', content: "Talk for 60 seconds about your favorite work/study space and why it makes you productive." },
+                        { type: 'text', content: "Tell a story about a time you traveled to a new place and everything went wrong (but it was funny)." },
+                        { type: 'text', content: "Describe three things you want to accomplish in the next year to improve your work/life balance." },
+                        { type: 'text', content: "Talk for 90 seconds about how food connects different cultures. Give specific examples." },
+                        { type: 'text', content: "You are a tour guide. Describe your neighborhood to a visitor in 60 seconds, highlighting the best hidden spots." },
+                        { type: 'text', content: "Speak for one minute on the theme: 'If I could master any art form (music, dance, painting), I would choose...'" }
+                    ]
+                }
+            }
+        };
+
+        let currentCategory = 'conversation';
+        let currentLevel = 'standard';
+        let currentCardIndex = 0;
+
+        const elBody = document.body;
+        const elNavButtons = document.getElementById('nav-buttons');
+        const elCategoryTitle = document.getElementById('category-title');
+        const elCategoryDesc = document.getElementById('category-desc');
+        const elCardGrid = document.getElementById('card-grid');
+        
+        const elModal = document.getElementById('focus-modal');
+        const elModalContent = document.getElementById('modal-content');
+        const elModalBody = document.getElementById('modal-body');
+        const elModalCategory = document.getElementById('modal-category');
+        const elModalIcon = document.getElementById('modal-icon');
+        const btnCloseModal = document.getElementById('close-modal');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnRandom = document.getElementById('btn-random');
+
+        function setLevel(level) {
+            currentLevel = level;
+            const btnStandard = document.getElementById('btn-lvl-standard');
+            const btnHard = document.getElementById('btn-lvl-hard');
+            
+            if (level === 'standard') {
+                btnStandard.className = "flex-1 py-2.5 text-sm font-bold rounded-lg shadow bg-white text-slate-800 transition-all duration-300";
+                btnHard.className = "flex-1 py-2.5 text-sm font-bold rounded-lg bg-transparent text-slate-500 hover:text-slate-700 transition-all duration-300";
+            } else {
+                btnHard.className = "flex-1 py-2.5 text-sm font-bold rounded-lg shadow bg-slate-800 text-white transition-all duration-300";
+                btnStandard.className = "flex-1 py-2.5 text-sm font-bold rounded-lg bg-transparent text-slate-500 hover:text-slate-700 transition-all duration-300";
+            }
+            renderCards();
+        }
+
+        function initNav() {
+            Object.values(exerciseData).forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left px-5 py-4 rounded-xl font-semibold transition-all duration-200 flex items-center gap-3 border-2 border-transparent group ${cat.id === currentCategory ? 'bg-white shadow-md border-theme text-theme' : 'text-slate-500 hover:bg-white/60 hover:text-slate-800'}`;
+                btn.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${cat.id === currentCategory ? 'bg-theme text-white' : 'bg-slate-100 text-slate-400 group-hover:bg-slate-200'}">
+                        <i class="fa-solid ${cat.icon}"></i>
+                    </div>
+                    ${cat.title}
+                `;
+                btn.onclick = () => setCategory(cat.id);
+                elNavButtons.appendChild(btn);
+            });
+        }
+
+        function setCategory(categoryId) {
+            currentCategory = categoryId;
+            const data = exerciseData[categoryId];
+            elBody.className = `min-h-screen text-slate-800 flex flex-col md:flex-row font-sans antialiased overflow-hidden theme-${data.theme}`;
+            elCategoryTitle.textContent = data.title;
+            elCategoryDesc.textContent = data.description;
+            elNavButtons.innerHTML = '';
+            initNav();
+            renderCards();
+        }
+
+        function renderCards() {
+            elCardGrid.innerHTML = '';
+            const data = exerciseData[currentCategory];
+            const cards = data.levels[currentLevel];
+            cards.forEach((card, index) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-xl hover:border-theme transition-all duration-300 cursor-pointer group flex flex-col h-full animate-pop-in';
+                cardEl.style.animationDelay = `${index * 0.05}s`;
+                cardEl.onclick = () => openModal(index);
+                let cardContentHTML = '';
+                if (card.type === 'text') {
+                    cardContentHTML = `<div class="mb-4 text-theme opacity-30 group-hover:opacity-100 transition-opacity text-3xl"><i class="fa-solid fa-quote-left"></i></div><p class="text-xl font-medium text-slate-800 leading-snug flex-grow">${card.content}</p>`;
+                } else if (card.type === 'scenario') {
+                    cardContentHTML = `<div class="flex-grow"><span class="inline-block px-3 py-1 bg-theme-light text-theme text-xs font-bold rounded-full mb-3 uppercase tracking-wide">Context</span><p class="text-slate-600 mb-4">${card.context}</p></div><div class="mt-auto border-t border-slate-100 pt-4"><p class="font-bold text-theme flex items-center gap-2"><i class="fa-solid fa-bolt"></i> ${card.action}</p></div>`;
+                } else if (card.type === 'taboo') {
+                    cardContentHTML = `<div class="flex-grow flex flex-col items-center justify-center text-center"><h3 class="text-3xl font-display font-bold text-slate-900 mb-6 pb-4 border-b-2 border-theme-light w-full">${card.word}</h3><ul class="space-y-2 w-full">${card.forbidden.map(word => `<li class="text-slate-500 font-medium line-through decoration-red-400/50 decoration-2">${word}</li>`).join('')}</ul></div>`;
+                }
+                cardEl.innerHTML = `<div class="flex justify-between items-start mb-2"><span class="text-sm font-bold text-slate-300">#${index + 1}</span></div>${cardContentHTML}`;
+                elCardGrid.appendChild(cardEl);
+            });
+        }
+
+        function openModal(index) {
+            currentCardIndex = index;
+            const data = exerciseData[currentCategory];
+            const card = data.levels[currentLevel][index];
+            elModalCategory.textContent = `${data.title} - #${index + 1}`;
+            elModalIcon.innerHTML = `<i class="fa-solid ${data.icon}"></i>`;
+            if (card.type === 'text') {
+                elModalBody.innerHTML = `<div class="text-theme opacity-20 text-6xl mb-6"><i class="fa-solid fa-quote-left"></i></div><p class="text-3xl md:text-5xl font-display font-medium text-slate-800 leading-tight max-w-4xl">${card.content}</p>`;
+            } else if (card.type === 'scenario') {
+                elModalBody.innerHTML = `<div class="max-w-4xl text-left w-full"><div class="bg-slate-50 rounded-2xl p-8 mb-8 border border-slate-100 relative"><span class="absolute -top-4 left-6 bg-theme text-white px-4 py-1 rounded-full text-sm font-bold shadow-sm uppercase tracking-wide">The Situation</span><p class="text-2xl md:text-3xl text-slate-700 leading-relaxed">${card.context}</p></div><div class="bg-theme-light rounded-2xl p-8 border border-theme/20 text-center"><p class="text-2xl md:text-4xl font-display font-bold text-theme">${card.action}</p></div></div>`;
+            } else if (card.type === 'taboo') {
+                elModalBody.innerHTML = `<div class="w-full max-w-2xl border-4 border-theme rounded-3xl overflow-hidden shadow-xl bg-white"><div class="bg-theme text-white py-10 px-6 text-center"><h2 class="text-sm uppercase tracking-widest font-bold opacity-80 mb-2">Describe the word:</h2><h3 class="text-6xl md:text-8xl font-display font-bold capitalize">${card.word}</h3></div><div class="py-10 px-6 bg-slate-50"><p class="text-slate-500 font-bold uppercase tracking-wider mb-6 text-center text-sm"><i class="fa-solid fa-triangle-exclamation text-red-500 mr-2"></i>Do not use these words:</p><ul class="space-y-4 text-center">${card.forbidden.map(word => `<li class="text-3xl md:text-4xl font-medium text-slate-700 line-through decoration-red-500/70 decoration-4 capitalize">${word}</li>`).join('')}</ul></div></div>`;
+            }
+            elModal.classList.remove('hidden');
+            setTimeout(() => { elModal.classList.remove('opacity-0'); elModalContent.classList.remove('scale-95'); elModalContent.classList.add('scale-100'); }, 10);
+            updateModalNav();
+        }
+
+        function closeModal() {
+            elModal.classList.add('opacity-0');
+            elModalContent.classList.remove('scale-100');
+            elModalContent.classList.add('scale-95');
+            setTimeout(() => { elModal.classList.add('hidden'); }, 300);
+        }
+
+        function updateModalNav() {
+            const maxCards = exerciseData[currentCategory].levels[currentLevel].length;
+            btnPrev.disabled = currentCardIndex === 0;
+            btnNext.disabled = currentCardIndex === maxCards - 1;
+            btnPrev.style.opacity = btnPrev.disabled ? '0.3' : '1';
+            btnNext.style.opacity = btnNext.disabled ? '0.3' : '1';
+        }
+
+        btnCloseModal.addEventListener('click', closeModal);
+        elModal.addEventListener('click', (e) => { if(e.target === elModal) closeModal(); });
+        btnPrev.addEventListener('click', () => { if (currentCardIndex > 0) openModal(currentCardIndex - 1); });
+        btnNext.addEventListener('click', () => { const maxCards = exerciseData[currentCategory].levels[currentLevel].length; if (currentCardIndex < maxCards - 1) openModal(currentCardIndex + 1); });
+        btnRandom.addEventListener('click', () => { const maxCards = exerciseData[currentCategory].levels[currentLevel].length; openModal(Math.floor(Math.random() * maxCards)); });
+        
+        document.addEventListener('keydown', (e) => {
+            if (!elModal.classList.contains('hidden')) {
+                const maxCards = exerciseData[currentCategory].levels[currentLevel].length;
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowRight' && currentCardIndex < maxCards - 1) openModal(currentCardIndex + 1);
+                if (e.key === 'ArrowLeft' && currentCardIndex > 0) openModal(currentCardIndex - 1);
+            }
+        });
+
+        initNav();
+        setCategory('conversation');
+    </script>
+</body>
+</html>
